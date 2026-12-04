@@ -6,50 +6,75 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="SoundWrap" />
+  <!-- Uses your uploaded logo.png as the iPhone Home Screen App Icon -->
+  <link rel="apple-touch-icon" href="logo.png" />
+  <link rel="icon" type="image/png" href="logo.png" />
   <title>SoundWrap</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
-      background: #0b0b0e;
+      background: #050505;
       color: #ffffff;
       font-family: -apple-system, BlinkMacSystemFont, sans-serif;
       margin: 0;
-      padding: 60px 20px 30px;
+      padding: 54px 16px 40px;
       display: flex;
       flex-direction: column;
       align-items: center;
       min-height: 100vh;
     }
-    .app-shell {
+    .container {
       width: 100%;
-      max-width: 380px;
-      background: #16161d;
-      border-radius: 28px;
-      padding: 24px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
-      border: 1px solid #262633;
+      max-width: 400px;
+    }
+    .card {
+      background: #111111;
+      border-radius: 26px;
+      padding: 20px;
+      box-shadow: 0 18px 36px rgba(0,0,0,0.85);
+      border: 1px solid #262418;
+      margin-bottom: 16px;
+    }
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .custom-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid #facc15;
     }
     .badge {
-      display: inline-block;
-      background: #ff550022;
-      color: #ff6a00;
+      background: #facc1522;
+      color: #facc15;
       font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
+      font-weight: 800;
+      padding: 5px 11px;
       border-radius: 20px;
-      letter-spacing: 0.5px;
-      margin-bottom: 16px;
+      letter-spacing: 0.7px;
+      border: 1px solid #facc1544;
     }
     .art-box {
       width: 100%;
       aspect-ratio: 1 / 1;
-      background: linear-gradient(135deg, #23232f, #121218);
-      border-radius: 20px;
-      margin-bottom: 20px;
+      max-height: 240px;
+      background: linear-gradient(135deg, #1d1c14, #0a0a0a);
+      border-radius: 18px;
+      margin-bottom: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      border: 1px solid #262418;
     }
     .art-box img {
       width: 100%;
@@ -57,76 +82,142 @@
       object-fit: cover;
       display: none;
     }
-    .art-placeholder { font-size: 48px; opacity: 0.3; }
+    .art-placeholder { font-size: 48px; opacity: 0.45; }
     h2 {
-      font-size: 20px;
-      margin: 0 0 6px;
+      font-size: 19px;
+      margin: 0 0 4px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      color: #ffffff;
     }
     p.artist {
-      color: #8e8ea0;
-      font-size: 14px;
-      margin: 0 0 20px;
+      color: #a3a39e;
+      font-size: 13px;
+      margin: 0 0 14px;
+    }
+    /* Scrub Bar */
+    .progress-wrap { margin-bottom: 16px; }
+    input[type="range"] {
+      width: 100%;
+      accent-color: #facc15;
+      height: 5px;
+      background: #262418;
+      border-radius: 5px;
+    }
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #a3a39e;
+      margin-top: 4px;
     }
     .controls {
       display: flex;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 24px;
+      margin-bottom: 10px;
+    }
+    .sub-controls {
+      display: flex;
+      gap: 10px;
     }
     button {
-      flex: 1;
-      background: #242430;
-      color: white;
-      border: none;
-      padding: 14px;
-      border-radius: 16px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    button.primary {
-      background: #ff5500;
-      flex: 1.5;
-    }
-    button:active { transform: scale(0.96); }
-    .url-bar {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-    input {
-      flex: 1;
-      background: #0f0f14;
-      border: 1px solid #2c2c3a;
-      color: white;
-      padding: 12px 14px;
+      background: #1c1c1c;
+      color: #ffffff;
+      border: 1px solid #2b291c;
+      padding: 13px;
       border-radius: 14px;
       font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
     }
-    .load-btn { flex: 0 0 70px; background: #2e2e3d; }
-    .saved-list {
-      border-top: 1px solid #262633;
-      padding-top: 14px;
+    button:active { transform: scale(0.96); }
+    .controls button { flex: 1; }
+    .controls button.primary {
+      background: #facc15;
+      color: #050505;
+      border: none;
+      flex: 1.6;
     }
-    .saved-title {
+    .sub-controls button {
+      flex: 1;
+      padding: 9px;
       font-size: 12px;
-      color: #8e8ea0;
-      margin-bottom: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
+      color: #a3a39e;
     }
-    .preset-item {
-      background: #1e1e28;
-      padding: 12px 14px;
+    .sub-controls button.toggled {
+      background: #facc1522;
+      color: #facc15;
+      border: 1px solid #facc1566;
+    }
+
+    /* Inputs & Lists */
+    .row-input {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    input[type="text"], input[type="url"] {
+      flex: 1;
+      background: #080808;
+      border: 1px solid #2b291c;
+      color: #ffffff;
+      padding: 11px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+    }
+    input:focus {
+      outline: none;
+      border-color: #facc15;
+    }
+    .btn-accent {
+      background: #facc15;
+      color: #050505;
+      border: none;
+      padding: 11px 14px;
+    }
+    .btn-sub {
+      background: #1f1e17;
+      color: #facc15;
+      border: 1px solid #38341c;
+      padding: 11px 14px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      color: #facc15;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      font-weight: 700;
+      margin: 14px 0 8px;
+    }
+    .track-item {
+      background: #181818;
+      border: 1px solid #262418;
+      padding: 11px 12px;
       border-radius: 12px;
       margin-bottom: 8px;
-      font-size: 14px;
+      font-size: 13px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+    }
+    .track-name {
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+    }
+    .del-btn {
+      background: #2b1616;
+      color: #ff5555;
+      border: none;
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 12px;
     }
     #sc-engine {
       position: fixed;
@@ -139,37 +230,65 @@
 </head>
 <body>
 
-  <div class="app-shell">
-    <div class="badge">CUSTOM WRAPPER</div>
-    <div class="art-box">
-      <span class="art-placeholder" id="art-fallback">🎵</span>
-      <img id="cover-art" src="" alt="Cover Art" />
-    </div>
-
-    <h2 id="track-title">Tap Play or Load a Link</h2>
-    <p class="artist" id="track-artist">SoundCloud Backend Ready</p>
-
-    <div class="controls">
-      <button onclick="widget.prev()">⏮</button>
-      <button class="primary" id="play-btn" onclick="togglePlay()">Play</button>
-      <button onclick="widget.next()">⏭</button>
-    </div>
-
-    <div class="url-bar">
-      <input id="url-input" type="url" placeholder="Paste SoundCloud link..." />
-      <button class="load-btn" onclick="loadCustomUrl()">Load</button>
-    </div>
-
-    <div class="saved-list">
-      <div class="saved-title">Quick Playlists / Tracks</div>
-      <div class="preset-item" onclick="loadPreset('https://soundcloud.com')">
-        <span>Forss - Flickermood (Demo)</span>
-        <span>▶</span>
+  <div class="container">
+    <!-- PLAYER CARD -->
+    <div class="card">
+      <div class="top-row">
+        <div class="brand-group">
+          <img class="custom-logo" src="logo.png" alt="Logo" onerror="this.style.display='none'" />
+          <span class="badge">SOUNDWRAP</span>
+        </div>
+        <span style="font-size:12px; color:#facc15;" id="status-text">Ready</span>
       </div>
-      <div class="preset-item" onclick="loadPreset('https://soundcloud.com')">
-        <span>Lofi Beats Set</span>
-        <span>▶</span>
+
+      <div class="art-box">
+        <span class="art-placeholder" id="art-fallback">🎧</span>
+        <img id="cover-art" src="" alt="Artwork" />
       </div>
+
+      <h2 id="track-title">Tap Play or Load a Link</h2>
+      <p class="artist" id="track-artist">Custom SoundCloud Player</p>
+
+      <div class="progress-wrap">
+        <input type="range" id="seek-bar" min="0" max="100" value="0" onchange="seekTrack(this.value)" />
+        <div class="time-row">
+          <span id="curr-time">0:00</span>
+          <span id="total-time">0:00</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button onclick="prevTrack()">⏮</button>
+        <button class="primary" id="play-btn" onclick="widget.toggle()">Play</button>
+        <button onclick="nextTrack()">⏭</button>
+      </div>
+
+      <div class="sub-controls">
+        <button id="loop-btn" onclick="toggleLoop()">🔁 Loop: Off</button>
+        <button id="shuffle-btn" onclick="toggleShuffle()">🔀 Shuffle: Off</button>
+      </div>
+    </div>
+
+    <!-- SEARCH & LIBRARY CARD -->
+    <div class="card">
+      <div class="section-label" style="margin-top:0;">Quick Search SoundCloud</div>
+      <div class="row-input">
+        <input id="search-input" type="text" placeholder="Song or artist name..." />
+        <button class="btn-sub" onclick="searchSC()">Find</button>
+      </div>
+
+      <div class="section-label">Load & Save Custom Link</div>
+      <div class="row-input">
+        <input id="url-input" type="url" placeholder="Paste SoundCloud URL..." />
+        <button class="btn-accent" onclick="loadCustomUrl()">Play</button>
+      </div>
+      <div class="row-input">
+        <input id="name-input" type="text" placeholder="Custom name (optional)..." />
+        <button class="btn-sub" onclick="saveTrack()">+ Save</button>
+      </div>
+
+      <div class="section-label">My Saved Library</div>
+      <div id="saved-list"></div>
     </div>
   </div>
 
@@ -183,48 +302,153 @@
     const iframe = document.getElementById('sc-engine');
     const widget = SC.Widget(iframe);
     const playBtn = document.getElementById('play-btn');
+    let trackDuration = 0;
+    let isLooping = false;
+    let isShuffling = false;
+    let currentIndex = 0;
 
     widget.bind(SC.Widget.Events.READY, updateMetadata);
     widget.bind(SC.Widget.Events.PLAY, () => {
       playBtn.textContent = 'Pause';
+      document.getElementById('status-text').textContent = 'Playing';
       updateMetadata();
     });
     widget.bind(SC.Widget.Events.PAUSE, () => {
       playBtn.textContent = 'Play';
+      document.getElementById('status-text').textContent = 'Paused';
+    });
+    widget.bind(SC.Widget.Events.FINISH, () => {
+      if (isLooping) {
+        widget.seekTo(0);
+        widget.play();
+      } else {
+        nextTrack();
+      }
+    });
+    widget.bind(SC.Widget.Events.PLAY_PROGRESS, (e) => {
+      if (trackDuration > 0) {
+        const pct = (e.currentPosition / trackDuration) * 100;
+        document.getElementById('seek-bar').value = pct;
+        document.getElementById('curr-time').textContent = formatMs(e.currentPosition);
+      }
     });
 
-    function togglePlay() {
-      widget.toggle();
+    function toggleLoop() {
+      isLooping = !isLooping;
+      const btn = document.getElementById('loop-btn');
+      btn.textContent = isLooping ? '🔁 Loop: On' : '🔁 Loop: Off';
+      btn.classList.toggle('toggled', isLooping);
     }
 
-    function updateMetadata() {
-      widget.getCurrentSound((sound) => {
-        if (!sound) return;
-        document.getElementById('track-title').textContent = sound.title || 'Unknown Track';
-        document.getElementById('track-artist').textContent = sound.user ? sound.user.username : 'SoundCloud';
-        const artImg = document.getElementById('cover-art');
-        const fallback = document.getElementById('art-fallback');
-        if (sound.artwork_url) {
-          artImg.src = sound.artwork_url.replace('-large', '-t500x500');
-          artImg.style.display = 'block';
-          fallback.style.display = 'none';
-        }
-      });
+    function toggleShuffle() {
+      isShuffling = !isShuffling;
+      const btn = document.getElementById('shuffle-btn');
+      btn.textContent = isShuffling ? '🔀 Shuffle: On' : '🔀 Shuffle: Off';
+      btn.classList.toggle('toggled', isShuffling);
     }
 
-    function loadCustomUrl() {
-      const input = document.getElementById('url-input');
-      const url = input.value.trim();
-      if (url) {
-        loadPreset(url);
-        input.value = '';
+    function nextTrack() {
+      const lib = getLibrary();
+      if (lib.length > 1) {
+        currentIndex = isShuffling
+          ? Math.floor(Math.random() * lib.length)
+          : (currentIndex + 1) % lib.length;
+        playStream(lib[currentIndex].url, currentIndex);
+      } else {
+        widget.next();
       }
     }
 
-    function loadPreset(url) {
-      document.getElementById('track-title').textContent = 'Loading stream...';
-      widget.load(url, { auto_play: true });
-    }
-  </script>
-</body>
-</html>
+function prevTrack() {
+const lib = getLibrary();
+if (lib.length > 1) {
+currentIndex = (currentIndex - 1 + lib.length) % lib.length;
+playStream(lib[currentIndex].url, currentIndex);
+} else {
+widget.prev();
+}
+}
+function formatMs(ms) {
+const totalSec = Math.floor(ms / 1000);
+const min = Math.floor(totalSec / 60);
+const sec = totalSec % 60;
+return min + ':' + (sec < 10 ? '0' : '') + sec;
+}
+function seekTrack(pct) {
+if (trackDuration > 0) {
+widget.seekTo((pct / 100) * trackDuration);
+}
+}
+function updateMetadata() {
+widget.getDuration((d) => {
+trackDuration = d;
+document.getElementById('total-time').textContent = formatMs(d);
+});
+widget.getCurrentSound((sound) => {
+if (!sound) return;
+document.getElementById('track-title').textContent = sound.title || 'Unknown Track';
+document.getElementById('track-artist').textContent = sound.user ? sound.user.username : 'SoundCloud';
+const artImg = document.getElementById('cover-art');
+const fallback = document.getElementById('art-fallback');
+if (sound.artwork_url) {
+artImg.src = sound.artwork_url.replace('-large', '-t500x500');
+artImg.style.display = 'block';
+fallback.style.display = 'none';
+}
+});
+}
+function searchSC() {
+const q = document.getElementById('search-input').value.trim();
+if (q) {
+window.open('soundcloud.com' + encodeURIComponent(q), '_blank');
+}
+}
+function loadCustomUrl() {
+const url = document.getElementById('url-input').value.trim();
+if (url) playStream(url, currentIndex);
+}
+function playStream(url, idx = 0) {
+currentIndex = idx;
+document.getElementById('track-title').textContent = 'Loading stream...';
+widget.load(url, { auto_play: true });
+}
+// --- SAVED LIBRARY ---
+const defaultTracks = [
+{ name: 'Forss - Flickermood (Demo)', url: 'soundcloud.com' },
+{ name: 'Lofi Beats Playlist', url: 'soundcloud.com' }
+];
+function getLibrary() {
+const saved = localStorage.getItem('soundwrap_lib');
+return saved ? JSON.parse(saved) : defaultTracks;
+}
+function renderLibrary() {
+const list = document.getElementById('saved-list');
+const lib = getLibrary();
+list.innerHTML = '';
+lib.forEach((item, index) => {
+const div = document.createElement('div');
+div.className = 'track-item';
+div.innerHTML = <span class="track-name" onclick="playStream('${item.url}', ${index})">▶ ${item.name}</span> <button class="del-btn" onclick="deleteTrack(${index})">✕</button>;
+list.appendChild(div);
+});
+}
+function saveTrack() {
+const urlInput = document.getElementById('url-input');
+const nameInput = document.getElementById('name-input');
+const url = urlInput.value.trim();
+if (!url) return alert('Paste a SoundCloud link first!');
+const name = nameInput.value.trim() || url.split('/').pop() || 'Saved Track';
+const lib = getLibrary();
+lib.unshift({ name, url });
+localStorage.setItem('soundwrap_lib', JSON.stringify(lib));
+urlInput.value = '';
+nameInput.value = '';
+renderLibrary();
+}
+function deleteTrack(index) {
+const lib = getLibrary();
+lib.splice(index, 1);
+localStorage.setItem('soundwrap_lib', JSON.stringify(lib));
+renderLibrary();
+}
+renderLibrary();
